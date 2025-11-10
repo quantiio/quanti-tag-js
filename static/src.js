@@ -117,9 +117,11 @@
         checkDatas(d);
         var i = new XMLHttpRequest;
         i.open("POST", getValueFromKey("trackerUrl"), !0), i.setRequestHeader("Content-Type", "text/plain"), i.send(JSON.stringify({ d })), i.onreadystatechange = function () {
-            if ((i.readyState === 4 && i.responseText !== '"processed2"') || (i.status !== 200 && i.status !== 201)) {
-                console.warn("QUANTI : request failed", { status: i.status, responseText: i.responseText });
-                if (ff) ff();
+            if (i.readyState === 4) {
+                if ((i.status !== 200 && i.status !== 201) || i.responseText !== '"processed200"') {
+                    console.warn("QUANTI : request failed", { status: i.status, responseText: i.responseText });
+                    if (ff) ff();
+                }
             }
         }
     }
@@ -207,7 +209,7 @@
         }
 
         // si il y a un ou plusieurs hit, on les envoie
-        if (e.length > 0) {
+        if (e[0].length > 0) {
             // suppression des hit du tableau _quantiDataLayer
             for (var i = e[1].length - 1; i >= 0; i--) _quantiDataLayer.splice(e[1][i], 1);
 
